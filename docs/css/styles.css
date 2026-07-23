@@ -1,7 +1,7 @@
 /*!                                                                    estilos.css */
+
 body {
   background-color: #28282B;
-  /* background-color: #36454F; */
   font-family: Arial, sans-serif;
   color: #333;
 }
@@ -192,6 +192,15 @@ body.sidebar-collapsed .main-content {
 
 /*!                                                                               Comandos Encerrados*/
 .commands {
+
+  width: 100%;
+  overflow-wrap: break-word;
+  white-space: pre-linea;
+  /*box-sizing: border-box;
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow: hidden;*/
+
   color: #EADDCA;
   font-size: 20px;
   font-weight: 200;
@@ -200,6 +209,7 @@ body.sidebar-collapsed .main-content {
   padding: 2px 5px;
   font-family: monospace;
   border: 1px solid #EADDCA;
+  
 }
 /*!                                                                             Responsive: móvil */
 @media (max-width: 768px) {
