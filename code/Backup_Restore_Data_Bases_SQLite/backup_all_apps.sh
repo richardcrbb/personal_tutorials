@@ -1,14 +1,23 @@
 #!/bin/bash
 
-BASE="$HOME/Backup_Restore_Data_Bases_SQLite"
-APPS=("bitacora_financiera" "terminal_salto_libre" "working_hours") # Directories inside $BASE
+set -o pipefail
 
-for app in "${APPS[@]}"; do
-	echo " >_ Running backup script of $app"
-	if bash "$BASE/$app/backup.sh"; then
-		echo "✅ $app backup script completed"
-	else echo "🚫 $app backup script failed."
-	fi
+base="https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite"
+bitacora="$base/backup_bitacora_financiera.sh"
+terminal="$base/backup_terminal_salto_libre.sh"
+working="$base/backup_working_hours.sh"
+
+apps=("$bitacora" "$terminal" "$working")
+
+for app in "${apps[@]}"; do
+	echo "======================================"
+    echo "Backing up: ${app##*/}"
+    echo "======================================"
+	if ! curl -fsSL "$app" | bash; then
+        echo "❌ ERROR in ${app##*/}"
+        exit 1
+    fi
+
+    echo "Finish: ${app##*/}"
 done
-
-echo "Finished."
+echo "✅ All databases backed up successfully."
