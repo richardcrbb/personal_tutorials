@@ -1,0 +1,14 @@
+{
+    "bitacora_financiera":{
+        "APP_PACKAGE":"com.example.bitacora_financiera",
+        "DB_NAMES":["working_hours.db"]
+    },
+    "terminal_salto_libre":{    
+        "APP_PACKAGE":"com.example.terminal_salto_libre",
+        "DB_NAMES":["jump_logs.db"]
+    },
+    "working_time":{
+        "APP_PACKAGE":"com.example.working_time",
+        "DB_NAMES":["working_hours.db"]
+    }
+}
