@@ -1,7 +1,7 @@
 {
     "bitacora_financiera":{
         "APP_PACKAGE":"com.example.bitacora_financiera",
-        "DB_NAMES":["working_hours.db"]
+        "DB_NAMES":["papa_local_database.db", "bitacora_financiera.db"]
     },
     "terminal_salto_libre":{    
         "APP_PACKAGE":"com.example.terminal_salto_libre",
