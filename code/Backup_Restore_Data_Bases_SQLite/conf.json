@@ -4,7 +4,7 @@
     },
     "server":{
         "HOSTNAME":"nube-lan-wifi",
-        "BACKUP_DIR":"/mnt/subvolumes/data/my_apps_databases/${APP_PACKAGE}/$(date +'%Y-%m-%d_%H%M%S')"
+        "BACKUP_DIR":"/mnt/subvolumes/data/my_apps_databases"
     },
     "":{},
     "apps":{
