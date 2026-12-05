@@ -2,16 +2,16 @@
 
 #Check arguments
 if [[ $# -lt 5 ]]; then
-    echo "Usage: $0 SERIAL HOSTNAME BACKUP_DIR APP_PACKAGE DB_NAME [DB_NAME...]"
+    echo "Usage: $0 SERIAL HOSTNAME BACKUP_DIR_DATETIME APP_PACKAGE DB_NAME [DB_NAME...]"
     exit 1
 fi
 
 #Arguments
 SERIAL=$1 # serial of your device connected through adb
 HOSTNAME=$2
-BACKUP_DIR=$3
+BACKUP_DIR_DATETIME=$3
 APP_PACKAGE=$4
-shift
+shift 4 #deletes 4 previous arguments, so anything left is an acutal db
 DB_NAMES=("$@")
 
 #Configuration
@@ -25,15 +25,15 @@ cleanup() {
 trap cleanup EXIT
 
 #Create remote backup directory
-if ! ssh "$HOSTNAME" "mkdir -p '$BACKUP_DIR'"; then
+if ! ssh "$HOSTNAME" "mkdir -p '$BACKUP_DIR_DATETIME'"; then
     echo "❌ Error in the ssh connection or creating remote directory."
     exit 1
 fi
 
 #Function if any error to rm dir
 remove_remote_directory() {
-    if ! ssh "$HOSTNAME" "rm -rf -- '$BACKUP_DIR'"; then
-        echo "⚠️ Warning: could not remove remote backup directory: $BACKUP_DIR"
+    if ! ssh "$HOSTNAME" "rm -rf -- '$BACKUP_DIR_DATETIME'"; then
+        echo "⚠️ Warning: could not remove remote backup directory: $BACKUP_DIR_DATETIME"
         return 1
     fi
 }
@@ -69,7 +69,7 @@ if adb_error=$(adb -s "$SERIAL" get-state 2>&1 > /dev/null); then #this checks t
         fi
 
         #Transfer DB
-        if ! scp -q "$TEMP_DB" "$HOSTNAME":"$BACKUP_DIR/$DB_NAME"; then
+        if ! scp -q "$TEMP_DB" "$HOSTNAME":"$BACKUP_DIR_DATETIME/$DB_NAME"; then
             echo "❌ Error sending $DB_NAME to the server."
             remove_remote_directory
             exit 1
@@ -84,7 +84,7 @@ if adb_error=$(adb -s "$SERIAL" get-state 2>&1 > /dev/null); then #this checks t
         TEMP_DB=""
 
     done
-    echo "✨ Process completed. Backups saved in server's directory: $BACKUP_DIR"
+    echo "✨ Process completed. Backups saved in server's directory: $BACKUP_DIR_DATETIME"
 else
     echo "❌ Error: $adb_error"
     remove_remote_directory
