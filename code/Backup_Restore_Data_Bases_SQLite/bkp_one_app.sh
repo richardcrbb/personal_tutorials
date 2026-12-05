@@ -1,20 +1,20 @@
 #!/bin/bash
 
 #Check arguments
-if [[ $# -lt 2 ]]; then
-    echo "Usage: $0 APP_PACKAGE DB_NAME [DB_NAME...]"
+if [[ $# -lt 5 ]]; then
+    echo "Usage: $0 SERIAL HOSTNAME BACKUP_DIR APP_PACKAGE DB_NAME [DB_NAME...]"
     exit 1
 fi
 
 #Arguments
-APP_PACKAGE=$1
+SERIAL=$1 # serial of your device connected through adb
+HOSTNAME=$2
+BACKUP_DIR=$3
+APP_PACKAGE=$4
 shift
 DB_NAMES=("$@")
 
 #Configuration
-SERIAL="adb-87d99d3f-wOf7nd._adb-tls-connect._tcp" # serial of your device connected through adb
-HOSTNAME="nube-lan-wifi"
-BACKUP_DIR="/mnt/subvolumes/data/my_apps_databases/${APP_PACKAGE}/$(date +'%Y-%m-%d_%H%M%S')"
 
 
 #Temporary file cleanup
@@ -69,14 +69,14 @@ if adb_error=$(adb -s "$SERIAL" get-state 2>&1 > /dev/null); then #this checks t
         fi
 
         #Transfer DB
-        if ! scp "$TEMP_DB" "$HOSTNAME":"$BACKUP_DIR/$DB_NAME"; then
+        if ! scp -q "$TEMP_DB" "$HOSTNAME":"$BACKUP_DIR/$DB_NAME"; then
             echo "❌ Error sending $DB_NAME to the server."
             remove_remote_directory
             exit 1
         fi
         
         #Success
-        echo "✅ Backup of $DB_NAME successful! Saved in server's directory: $BACKUP_DIR/$DB_NAME"
+        echo "✅ Backup of $DB_NAME successful!"
 
 
         #Remove temporary file
@@ -84,7 +84,7 @@ if adb_error=$(adb -s "$SERIAL" get-state 2>&1 > /dev/null); then #this checks t
         TEMP_DB=""
 
     done
-    echo "✨ Process completed. Backups saved in: $BACKUP_DIR"
+    echo "✨ Process completed. Backups saved in server's directory: $BACKUP_DIR"
 else
     echo "❌ Error: $adb_error"
     remove_remote_directory
