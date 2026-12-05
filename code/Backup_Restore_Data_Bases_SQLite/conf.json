@@ -1,24 +1,23 @@
 {
-    "device":{
-        "SERIAL":"adb-87d99d3f-wOf7nd._adb-tls-connect._tcp"
+    "device": {
+        "SERIAL": "adb-87d99d3f-wOf7nd._adb-tls-connect._tcp"
     },
-    "server":{
-        "HOSTNAME":"nube-lan-wifi",
-        "BACKUP_DIR":"/mnt/subvolumes/data/my_apps_databases"
+    "server": {
+        "HOSTNAME": "nube-lan-wifi",
+        "BACKUP_DIR": "/mnt/subvolumes/data/my_apps_databases"
     },
-    "":{},
-    "apps":{
-        "bitacora_financiera":{
-        "APP_PACKAGE":"com.example.bitacora_financiera",
-        "DB_NAMES":["papa_local_database.db", "bitacora_financiera.db"]
-    },
-    "terminal_salto_libre":{    
-        "APP_PACKAGE":"com.example.terminal_salto_libre",
-        "DB_NAMES":["jump_logs.db"]
-    },
-    "working_time":{
-        "APP_PACKAGE":"com.example.working_time",
-        "DB_NAMES":["working_hours.db"]
-    }
+    "apps": {
+        "bitacora_financiera": {
+            "APP_PACKAGE": "com.example.bitacora_financiera",
+            "DB_NAMES": ["papa_local_database.db", "bitacora_financiera.db"]
+        },
+        "terminal_salto_libre": {
+            "APP_PACKAGE": "com.example.terminal_salto_libre",
+            "DB_NAMES": ["jump_logs.db"]
+        },
+        "working_time": {
+            "APP_PACKAGE": "com.example.working_time",
+            "DB_NAMES": ["working_hours.db"]
+        }
     }
 }
