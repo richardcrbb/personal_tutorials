@@ -1,0 +1,17 @@
+[Unit]
+Description=Load SSH keys into ssh-agent
+
+Requires=ssh-agent.socket
+After=ssh-agent.socket
+
+[Service]
+Type=oneshot
+
+#Adds the key to the ssh-agent if the key exists on this pc, at the end you can add more.
+ExecStart=/bin/bash -c '[ ! -f ~/.ssh/asus_laptop ] || /usr/bin/ssh-add ~/.ssh/asus_laptop'
+ExecStart=/bin/bash -c '[ ! -f ~/.ssh/office ] || /usr/bin/ssh-add ~/.ssh/office'
+ExecStart=/bin/bash -c '[ ! -f ~/.ssh/llave_hpazul ] || /usr/bin/ssh-add ~/.ssh/llave_hpazul'
+ExecStart=/bin/bash -c '[ ! -f ~/.ssh/cachyOsOffice ] || /usr/bin/ssh-add ~/.ssh/cachyOsOffice'
+
+[Install]
+WantedBy=default.target
