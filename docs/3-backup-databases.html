@@ -15,38 +15,24 @@
     <div id="sidebar"></div>
     <main class="main-content">
         <h1>Backup My Apps Databases</h1>
-        <p>This tutorial is about how to backup databases from some apps I use.</p>
-        <p>First you need to create the following directory in your home dir.</p>
-        <p class="commands">
-            export BASEDIR=Backup_Restore_Data_Bases_SQLite<br>
-            export BITACORA=$BASEDIR/bitacora_financiera<br>
-            export TERMINAL=$BASEDIR/terminal_salto_libre<br>
-            export WORKING=$BASEDIR/working_hours<br><br>
-            mkdir -p ~/$BITACORA<br>
-            mkdir -p ~/$TERMINAL<br>
-            mkdir -p ~/$WORKING
+        <p>This tutorial is about how to backup databases from some apps I use in my phone to a directory in my personal server.</p>
+        <p>It executes an script in this github repo using curl, does not download a copy of the script to any pc, 
+            makes a copy of the database and move it to a directory in a server connected in the local network through ssh, 
+            previous to execute this script you should be able to connect to your server through ssh (using ssh-agent or cofiguring your ssh conf file), and to your phone as well using adb.
         </p>
-        <p>Now download the scripts on each directory:</p>
-        <p class="commands">
-            curl -fLo ~/$BITACORA/backup.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$BITACORA/backup.sh<br><br>
-            curl -fLo ~/$BITACORA/restore.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$BITACORA/restore.sh<br><br>
-            curl -fLo ~/$TERMINAL/backup.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$TERMINAL/backup.sh<br><br>
-            curl -fLo ~/$TERMINAL/restore.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$TERMINAL/restore.sh<br><br>
-            curl -fLo ~/$WORKING/backup.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$WORKING/backup.sh<br><br>
-            curl -fLo ~/$WORKING/restore.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$WORKING/restore.sh<br><br>
-            curl -fLo ~/$BASEDIR/backup_all_apps.sh https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/$BASEDIR/backup_all_apps.sh
-
-        </p>
-        <p>Now give executable permissions to the backup scripts and run it:</p>
-        <p class="commands">
-            chmod +x ~/$BASEDIR/backup_all_apps.sh<br><br>
-            chmod +x ~/$BITACORA/*.sh<br><br>
-            chmod +x ~/$TERMINAL/*.sh<br><br>
-            chmod +x ~/$WORKING/*.sh<br><br>
-        </p>
-        <p>Make sure your device has <strong>wireless debugging on</strong> before running the following script:</p>
-        <p class="commands">~/$BASEDIR/backup_all_apps.sh -v</p>
+        <p>As well restore the databases of one app at a time from the server to your phone.</p>
+        <p>The conf.json file should be up to date with your current apps names and server details <strong>DO NOT EDIT IT ON THE WEBSITE</strong>, you can check it out at:</p>
+        <a href="https://github.com/richardcrbb/personal_tutorials/blob/main/code/Backup_Restore_Data_Bases_SQLite/conf.json" target="_blank">conf.json &#8599;</a>
+        <p>Install jq if not already installed</p>
+        <p class="commands" onclick="copyText(this)">sudo pacman -S jq</p>
+        <p>Make sure your device has <strong>WIRELESS DEBUGGING ON</strong> before running the following script:</p>
+        <p>FISH:</p>
+        <p class="commands" onclick="copyText(this)">bash (curl -fsSL "https://github.com/richardcrbb/personal_tutorials/raw/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite/backup_restore_databases.sh" | psub)</p>
+        <p>BASH:</p>
+        <p class="commands" onclick="copyText(this)">curl -fsSL "https://github.com/richardcrbb/personal_tutorials/raw/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite/backup_restore_databases.sh" | bash</p>
     </main>
     <script src="./scripts/0-sidebar-collapseButton.js"></script>
+    <script src="./scripts/1-copy-the-code.js"></script>
+    <script src="./scripts/2-pointer-coordinates.js"></script>
 </body>
 </html>

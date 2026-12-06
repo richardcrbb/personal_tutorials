@@ -20,55 +20,56 @@
         <p>If you have a desktop distribution and want to make it into a server momentarily follow the next
           steps:
         </p>
-        <pre class="commands">sudo apt install openssh-server</pre>
+        <pre class="commands" onclick="copyText(this)">sudo apt install openssh-server</pre>
         <p>Install VSCode, follow the instructions in the official website for linux OS.
         </p>
         <a href="https://code.visualstudio.com/docs/setup/linux" target="_blank" rel="noopener noreferrer">Official VSCode &#8599;</a>
         <p>Install the <span class="commands">remote-ssh</span> VSCode-extension as well, so you can compile from this server remotely.</p>
         <p>Modify the logind.conf file to disable suspend behavior when the laptop lid is closed.</p>
-        <pre class="commands">sudo nano /etc/systemd/logind.conf</pre>
+        <pre class="commands" onclick="copyText(this)">sudo nano /etc/systemd/logind.conf</pre>
         <p>Uncomment and edit:</p>
-        <pre class="commands">HandleLidSwitch=ignore</pre>
+        <pre class="commands" onclick="copyText(this)">HandleLidSwitch=ignore</pre>
         <p>Restart this configuration:</p>
-        <pre class="commands">sudo systemctl restart systemd-logind</pre>
+        <pre class="commands" onclick="copyText(this)">sudo systemctl restart systemd-logind</pre>
         <p>Set your Desktop linux distro into a headless server, could be reversed any time.</p>
         <p>Make headless the default when you boot:</p>
-        <pre class="commands">sudo systemctl set-default multi-user.target</pre>
+        <pre class="commands" onclick="copyText(this)">sudo systemctl set-default multi-user.target</pre>
         <p>Start headless mode:</p>
-        <pre class="commands">sudo systemctl start multi-user.target</pre>
+        <pre class="commands" onclick="copyText(this)">sudo systemctl start multi-user.target</pre>
         <p>If you want your graphical desktop again just run:</p>
-        <pre class="commands">sudo systemctl isolate graphical.target</pre>
+        <pre class="commands" onclick="copyText(this)">sudo systemctl isolate graphical.target</pre>
         <p>If you want to make the graphical environment the default again:</p>
-        <pre class="commands">sudo systemctl set-default graphical.target</pre>
+        <pre class="commands" onclick="copyText(this)">sudo systemctl set-default graphical.target</pre>
         <p>You need to turn-off the display so you can save power. In order to do so the power control when 
           in headless mode is ruled by a grub file, when in desktop mode, your power preferences in 
           desktop will be applied.
         </p>
-        <pre class="commands">sudo nano /etc/default/grub</pre>
+        <pre class="commands" onclick="copyText(this)">sudo nano /etc/default/grub</pre>
         <p>Modify the line below (your display will turn off after 60 seconds. 
           You can turn it back on by pressing any key or clicking. 
           You can also set your preferred timeout value):</p>
-        <pre class="commands">GRUB_CMDLINE_LINUX_DEFAULT="consoleblank=60"</pre>
+        <pre class="commands" onclick="copyText(this)">GRUB_CMDLINE_LINUX_DEFAULT="consoleblank=60"</pre>
         <p>Restart the service:</p>
-        <pre class="commands">sudo update-grub</pre>
+        <pre class="commands" onclick="copyText(this)">sudo update-grub</pre>
         <h2>Energy Optimization</h2>
         <p>There is a package that takes control of many settings to fully optimize your power 
           consumption.
         </p>
-        <pre class="commands">sudo apt install tlp tlp-rdw</pre>
-        <pre class="commands">sudo tlp start</pre>
+        <pre class="commands" onclick="copyText(this)">sudo apt install tlp tlp-rdw</pre>
+        <pre class="commands" onclick="copyText(this)">sudo tlp start</pre>
         <p>You can also monitor your energy consumption with the following package:</p>
-        <pre class="commands">sudo apt install powertop</pre>
-        <pre class="commands">sudo powertop --calibrate</pre>
+        <pre class="commands" onclick="copyText(this)">sudo apt install powertop</pre>
+        <pre class="commands" onclick="copyText(this)">sudo powertop --calibrate</pre>
         <p>If you want to optimize your power consumption even more try the following command:</p>
-        <pre class="commands">sudo powertop --auto-tune</pre>
-        <pre class="commands">But in order to make --auto-tune persist through reboot you must make it a 
+        <pre class="commands" onclick="copyText(this)">sudo powertop --auto-tune</pre>
+        <pre class="commands" onclick="copyText(this)">But in order to make --auto-tune persist through reboot you must make it a 
           systemd service.
         </pre>
         <p>To check the statistics of powertop run:</p>
-        <pre class="commands">sudo powertop</pre>
+        <pre class="commands" onclick="copyText(this)">sudo powertop</pre>
       </main>
-        
-        <script src="./scripts/0-sidebar-collapseButton.js"></script>
+      <script src="./scripts/0-sidebar-collapseButton.js"></script>
+      <script src="./scripts/1-copy-the-code.js"></script>
+      <script src="./scripts/2-pointer-coordinates.js"></script>
     </body>
 </html>

@@ -19,35 +19,37 @@
         <p>First you need install rclone using pacman in konsole:</p>
         <p class="commands">sudo pacman -S rclone</p>
         <p>Configure the connection with Gdrive:</p>
-        <p class="commands">rclone config</p>
-        <p class="commands">n</p>
+        <p class="commands" onclick="copyText(this)">rclone config</p>
+        <p class="commands" onclick="copyText(this)">n</p>
         <p>Set a name for this connection:</p>
-        <p class="commands">Google_Drive</p>
+        <p class="commands" onclick="copyText(this)">Google_Drive</p>
         <p>Set the provider:</p>
-        <p class="commands">24 (but the list number might change, check google drive is 24.)</p>
-        <p class="commands">Enter (Leave the client id empty.)</p>
-        <p class="commands">Enter (Leave the client secret empty.)</p>
+        <p class="commands" onclick="copyText(this)">24 (but the list number might change, check google drive is 24.)</p>
+        <p class="commands" onclick="copyText(this)">Enter (Leave the client id empty.)</p>
+        <p class="commands" onclick="copyText(this)">Enter (Leave the client secret empty.)</p>
         <p>Set the access permission of the connection (1 is full access):</p>
-        <p class="commands">1</p>
-        <p class="commands">Enter (Leave the service account file empty.)</p>
-        <p class="commands">n (no advanced configuration.)</p>
-        <p class="commands">y (continue using the the shared client_id.)</p>
-        <p class="commands">y (continue using the browser in this pc.)</p>
+        <p class="commands" onclick="copyText(this)">1</p>
+        <p class="commands" onclick="copyText(this)">Enter (Leave the service account file empty.)</p>
+        <p class="commands" onclick="copyText(this)">n (no advanced configuration.)</p>
+        <p class="commands" onclick="copyText(this)">y (continue using the the shared client_id.)</p>
+        <p class="commands" onclick="copyText(this)">y (continue using the browser in this pc.)</p>
         <p>Aprove it in your browser.</p>
-        <p class="commands">n (no shared drive.)</p>
-        <p class="commands">y (save.)</p>
-        <p class="commands">q (quit.)</p>
+        <p class="commands" onclick="copyText(this)">n (no shared drive.)</p>
+        <p class="commands" onclick="copyText(this)">y (save.)</p>
+        <p class="commands" onclick="copyText(this)">q (quit.)</p>
         <p>Create the directory where you are going to mount this connection to.</p>
-        <p class="commands">mkdir -p /home/criss/cloud</p>
-        <p class="commands">sudo nano /etc/fstab</p>
-        <p class="commands">Ajust your dictories and options of the following command, set vfs_cache_minimal is less aggressive on the storage drive but the cost is that it is slower. You can see another modes in: <a href="https://rclone.org/commands/rclone_mount/#vfs-file-caching" target="blank">caching modes</a></p>
-        <p class="commands">Google_Drive: /home/criss/cloud/Google_Drive rclone rw,noauto,nofail,_netdev,x-systemd.automount,x-systemd.idle-timeout=5min,args2env,allow_other,uid=1000,gid=1000,vfs_cache_mode=minimal,config=/home/criss/.config/rclone/rclone.conf,cache_dir=/home/criss/.cache/rclone 0 0</p>
-        <p class="commands">ctl x, y, enter. (to save your changes)</p>
-        <p class="commands">sudo systemctl daemon-reload</p>
-        <p class="commands">sudo systemctl start home-criss-cloud-Google_Drive.automount</p>
+        <p class="commands" onclick="copyText(this)">mkdir -p /home/criss/cloud</p>
+        <p class="commands" onclick="copyText(this)">sudo nano /etc/fstab</p>
+        <p class="commands" onclick="copyText(this)">Ajust your dictories and options of the following command, set vfs_cache_minimal is less aggressive on the storage drive but the cost is that it is slower. You can see another modes in: <a href="https://rclone.org/commands/rclone_mount/#vfs-file-caching" target="blank">caching modes</a></p>
+        <p class="commands" onclick="copyText(this)">Google_Drive: /home/criss/cloud/Google_Drive rclone rw,noauto,nofail,_netdev,x-systemd.automount,x-systemd.idle-timeout=5min,args2env,allow_other,uid=1000,gid=1000,vfs_cache_mode=minimal,config=/home/criss/.config/rclone/rclone.conf,cache_dir=/home/criss/.cache/rclone 0 0</p>
+        <p class="commands" onclick="copyText(this)">ctl x, y, enter. (to save your changes)</p>
+        <p class="commands" onclick="copyText(this)">sudo systemctl daemon-reload</p>
+        <p class="commands" onclick="copyText(this)">sudo systemctl start home-criss-cloud-Google_Drive.automount</p>
         
         
     </main>
     <script src="./scripts/0-sidebar-collapseButton.js"></script>
+    <script src="./scripts/1-copy-the-code.js"></script>
+    <script src="./scripts/2-pointer-coordinates.js"></script>
 </body>
 </html>
