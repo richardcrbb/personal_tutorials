@@ -68,7 +68,7 @@ RESTORE() {
     #need to create the parent dir of the backup
     BACKUP_DIR_PKG="$BACKUP_DIR/$APP_PACKAGE"
     mapfile -t DB_NAMES < <(jq -r --arg JQALIAS "$ALIAS" '.apps[$JQALIAS].DB_NAMES[]' <<< "$APPJSON")
-    bash <(curl -fsSL "$core_restore_function") "$SERIAL" "$HOSTNAME" "$BACKUP_DIR_PKG" "$APP_PACKAGE" "$DB_NAMES"
+    bash <(curl -fsSL "$core_restore_function") "$SERIAL" "$HOSTNAME" "$BACKUP_DIR_PKG" "$APP_PACKAGE" "${DB_NAMES[@]}"
     if [[ $? == 0 ]];then
         echo "✅ Restoration successful."
     else
