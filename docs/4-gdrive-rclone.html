@@ -41,13 +41,13 @@
         <p>Create the directory where you are going to mount this connection to.</p>
         <p class="commands" onclick="copyText(this)">mkdir -p /home/criss/cloud</p>
         <p class="commands" onclick="copyText(this)">sudo nano /etc/fstab</p>
-        <p class="commands" onclick="copyText(this)">Ajust your dictories and options of the following command, set vfs_cache_minimal is less aggressive on the storage drive but the cost is that it is slower. You can see another modes in: <a href="https://rclone.org/commands/rclone_mount/#vfs-file-caching" target="blank">caching modes</a></p>
+        <p>Ajust your dictories and options of the following command, set vfs_cache_minimal is less aggressive on 
+            the storage drive but the cost is that it is slower. You can see another modes in: 
+            <a href="https://rclone.org/commands/rclone_mount/#vfs-file-caching" target="blank">caching modes  &#8599;</a></p>
         <p class="commands" onclick="copyText(this)">Google_Drive: /home/criss/cloud/Google_Drive rclone rw,noauto,nofail,_netdev,x-systemd.automount,x-systemd.idle-timeout=5min,args2env,allow_other,uid=1000,gid=1000,vfs_cache_mode=minimal,config=/home/criss/.config/rclone/rclone.conf,cache_dir=/home/criss/.cache/rclone 0 0</p>
         <p class="commands" onclick="copyText(this)">ctl x, y, enter. (to save your changes)</p>
         <p class="commands" onclick="copyText(this)">sudo systemctl daemon-reload</p>
         <p class="commands" onclick="copyText(this)">sudo systemctl start home-criss-cloud-Google_Drive.automount</p>
-        
-        
     </main>
     <script src="./scripts/0-sidebar-collapseButton.js"></script>
     <script src="./scripts/1-copy-the-code.js"></script>
