@@ -6,7 +6,8 @@ set -o pipefail
 # --------------------------------------------------
 #imports
 # --------------------------------------------------
-core_backup_function="https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite/bkp_one_app.sh"
+core_backup_function='curl -fsSL "https://raw.githubusercontent.com/richardcrbb/personal_tutorials/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite/bkp_one_app.sh"'
+core_restore_function='curl -fsSL "https://github.com/richardcrbb/personal_tutorials/raw/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite/rst_one_app.sh"'
 APPJSON=$(curl -fsSL "https://github.com/richardcrbb/personal_tutorials/raw/refs/heads/main/code/Backup_Restore_Data_Bases_SQLite/conf.json")
 
 # --------------------------------------------------
@@ -35,7 +36,7 @@ BACKUP() {
     #need to create the exact reference location of the backup
     BACKUP_DIR_DATETIME="$BACKUP_DIR/${APP_PACKAGE}/$(date +'%Y-%m-%d_%H%M%S')"
     mapfile -t DB_NAMES < <(jq -r --arg JQALIAS "$ALIAS" '.apps[$JQALIAS].DB_NAMES[]' <<< "$APPJSON")
-    if bash <(curl -fsSL "$core_backup_function") "$SERIAL" "$HOSTNAME" "$BACKUP_DIR_DATETIME" "$APP_PACKAGE" "${DB_NAMES[@]}";then
+    if bash <($core_backup_function) "$SERIAL" "$HOSTNAME" "$BACKUP_DIR_DATETIME" "$APP_PACKAGE" "${DB_NAMES[@]}";then
         ((BACKED_UP+=1))
     else
         ((SKIPPED+=1))
@@ -68,9 +69,12 @@ RESTORE() {
     #need to create the parent dir of the backup
     BACKUP_DIR_PKG="$BACKUP_DIR/$APP_PACKAGE"
     mapfile -t DB_NAMES < <(jq -r --arg JQALIAS "$ALIAS" '.apps[$JQALIAS].DB_NAMES[]' <<< "$APPJSON")
-    bash <() "$SERIAL" "$HOSTNAME" "$BACKUP_DIR_PKG" "$APP_PACKAGE" "$DB_NAMES"
+    bash <($core_restore_function) "$SERIAL" "$HOSTNAME" "$BACKUP_DIR_PKG" "$APP_PACKAGE" "$DB_NAMES"
     if [[ $? == 0 ]];then
         echo "✅ Restoration successful."
+    else
+        echo "❌ Restoration unsuccessful."
+    fi
 }
 
 
