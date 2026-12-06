@@ -60,7 +60,7 @@ BACKUP() {
 
 
 # --------------------------------------------------
-# Function to backup
+# Function to restore
 # --------------------------------------------------
 RESTORE() {
     local ALIAS="$1"
@@ -94,10 +94,11 @@ for i in ${!apps[@]}; do
 done
 while true; do
     echo
-    read -p "What would you like to do? [backup / restore] or c to close ?: " BACKUP_OR_RESTORE
+    read -p "What would you like to do? [backup / restore / c to cancel] [backup]: " BACKUP_OR_RESTORE
     echo
     BACKUP_OR_RESTORE=${BACKUP_OR_RESTORE:-"backup"}
     echo "$BACKUP_OR_RESTORE"
+    echo
 
     #check if the user wants to exit
     if [[ $BACKUP_OR_RESTORE == "c" ]]; then
@@ -106,14 +107,17 @@ while true; do
 
     if [[ $BACKUP_OR_RESTORE != "backup" && $BACKUP_OR_RESTORE != "restore" ]];then
         echo "❌Option not valid, Let's try again..."
+        echo
         continue
     fi
     
     if [[ $BACKUP_OR_RESTORE == "restore" ]];then
-        echo
-        read -p "Which App would you like to restore, choose just one option or c to close, [1]?: " input2
+        read -p "Which App would you like to restore? [ 1 - ${#apps[@]} / c to cancel] [1]: " input2
         echo
         input2=${input2:-1}
+        echo "$apps[$((input2 - 1))]"
+        echo
+
         
         #check if the user wants to exit
         if [[ $input2 == "c" ]]; then
@@ -123,13 +127,13 @@ while true; do
         #check if user wants to restore all of the databases.
         if [[ $input2 == 0 ]];then
             echo "❌This options is not available. You should not try to restore all the databases at once, try one by one, let's try again... "
+            echo
             continue
         fi
 
         #check if it is digit or character and if it exists in the conf.json.
         if [[ "$input2" =~ ^[0-9]+$ && -v "apps[$((input2 - 1))]" ]];then
-            echo
-            read -p "Are you sure you want to restore? type ${apps[$(( input2 - 1 ))]} if yes or c to cancel: " assurance2
+            read -p "Are you sure you want to restore ${apps[$(( input2 - 1 ))]}? [${apps[$(( input2 - 1 ))]} if yes / c to cancel]: " assurance2
             echo
 
             #check if the user wants to exit
@@ -139,23 +143,28 @@ while true; do
             if [[ $assurance2 == ${apps[$(( input2 - 1 ))]} ]];then
                 RESTORE "${apps[$(( input2 - 1 ))]}"
                 #exit, do not execute the backup lines down in this script.... just the restore.
+                echo
                 exit
             else
                 echo "❌Option not valid, Let's try again..."
+                echo
                 continue
             fi
 
         else
-            echo
             echo "❌Option not valid, Let's try again..."
+            echo
             continue
         fi
     fi
 
 
+    read -p "Which App would you like to backup? [ 0 - ${#apps[@]} / c to cancel] [0]: " input
     echo
-    read -p "Which App would you like to backup, choose just one option or c to close, [0]?: " input
     input=${input:-0}
+    echo "${apps[$((input - 1))]}"
+    echo
+
 
 
     #check if the user wants to exit
@@ -165,16 +174,18 @@ while true; do
     
     #check if user wants to backup all of them
     if [[ $input == 0 ]]; then
+        read -p "Are you sure you want to backup all the databases? [yes/no]: " reassurance
         echo
-        read -p "Are you sure you want to backup all the databases? [yes/no]?: " reassurance
         if [[ $reassurance == "yes" ]]; then
             for ALIAS in ${apps[@]}; do
                 BACKUP "$ALIAS"
+                echo
             done
             #after all iterations break the while loop
             break
         else
             echo "Let's try again..."
+            echo
             continue
         fi
     fi
@@ -183,18 +194,20 @@ while true; do
 
     #check if it is digit or character and if it exists in the conf.json.
     if [[ "$input" =~ ^[0-9]+$ && -v "apps[$((input - 1))]" ]]; then
+        read -p "Are you sure you want to backup ${apps[$(( input - 1 ))]}? [yes/no]: " assurance
         echo
-        read -p "Are you sure you want to backup ${apps[$(( input - 1 ))]}? [yes/no]?: " assurance
         
         #check if the user wants to update that specific db
         if [[ $assurance == "yes" ]]; then
             BACKUP "${apps[$((input - 1))]}"
+            echo
             break
         else
-            echo
             echo "Let's try again..."
+            echo
             continue
         fi
     fi
     echo "Enter a valid option again or check if the database is set in apps.json file."
+    echo
 done

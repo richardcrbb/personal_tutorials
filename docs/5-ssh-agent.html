@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>SSH</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" type="image/png" href="./favicon.png"/>
+        <link rel="stylesheet" href="./css/styles.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    </head>
+    <body>
+        <div id="sidebar"></div>
+        <main class="main-content">
+            <div id="title"><h1>SSH AGENT</h1></div>
+            <p>Setup for an ssh-agent to manage your ssh-keys using the ssh-agent.service unit, which relies on ssh-agent.socket </p>
+            <p>make sure this is enabled and running:</p>
+            <p class="commands" onclick="copyText(this)">
+                systemctl --user status ssh-agent.service<br>
+                systemctl --user status ssh-agent.socket
+            </p>
+            <p>If it is disabled, enable it.</p>
+            <p class="commands" onclick="copyText(this)">systemctl --user enable --now ssh-agent.socket</p>
+            <p>Create the environment variable ssh-agent uses to point to this socket.</p>
+            <p class="commands" onclick="copyText(this)">
+                mkdir -p ~/.config/environment.d<br>
+                curl -fsSLo ~/.config/environment.d/ssh-agent.conf "https://github.com/richardcrbb/personal_tutorials/raw/refs/heads/main/code/SSH_Agent/ssh-agent.conf"
+            </p>
+            <p>Either <strong>logout</strong> from your session or <strong>reboot</strong> the pc.</p>
+            <p>check if the variable exists now:</p>
+            <p class="commands" onclick="copyText(this)">
+                echo "$SSH_AUTH_SOCK"<br>
+                systemctl --user show-environment | grep SSH_AUTH_SOCK</p>
+            <a href="https://github.com/richardcrbb/personal_tutorials/blob/main/code/SSH_Agent/ssh-add.service" target="_blank">ssh-add.service &#8599;</a>
+            <p>Edit this unit file if you need to add another ssh-key but <strong>DO NOT DO IT ONLINE.</strong> then you can 
+                download it in your units folder:</p>
+            <p class="commands" onclick="copyText(this)">
+                mkdir -p ~/.config/systemd/user<br>
+                curl -fsSLo ~/.config/systemd/user/ssh-add.service "https://github.com/richardcrbb/personal_tutorials/raw/refs/heads/main/code/SSH_Agent/ssh-add.service"
+            </p>
+            <p>reaload the user units daemons, so they know the new guy ssh-add.service exists and systemctl can find it.</p>
+            <p class="commands" onclick="copyText(this)">systemctl --user daemon-reload</p>
+            <p>check the status of the unit:</p>
+            <p class="commands" onclick="copyText(this)">systemctl --user status ssh-add.service</p>
+            <p>enable the ssh-add.service to work on every boot</p>
+            <p class="commands" onclick="copyText(this)">systemctl --user enable ssh-add.service</p>
+            <p>now that the unit is created, known by systemctl and enabled on every reboot, let's activate it in this session:</p>
+            <p class="commands" onclick="copyText(this)">systemctl --user start ssh-add.service</p>
+            <p>check your ssh-keys:</p>
+            <p class="commands" onclick="copyText(this)">ssh-add -l</p>
+
+        </main>
+        <script src="./scripts/0-sidebar-collapseButton.js"></script>
+        <script src="./scripts/1-copy-the-code.js"></script>
+        <script src="./scripts/2-pointer-coordinates.js"></script>
+    </body>
+</html>
