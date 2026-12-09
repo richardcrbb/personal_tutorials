@@ -48,6 +48,12 @@
         <p class="commands" onclick="copyText(this)">ctl x, y, enter. (to save your changes)</p>
         <p class="commands" onclick="copyText(this)">sudo systemctl daemon-reload</p>
         <p class="commands" onclick="copyText(this)">sudo systemctl start home-criss-cloud-Google_Drive.automount</p>
+        <h1>Status</h1>
+        <p>To check if the connection is on, check the status of the unit mount.</p>
+        <p class="commands" onclick="copyText(this)">systemctl status home-criss-cloud-Google_Drive.mount</p>
+        <p>To check the unit that automatically mounts the connection on demand only!, check:</p>
+        <p class="commands" onclick="copyText(this)">systemctl status home-criss-cloud-Google_Drive.automount</p>
+
     </main>
     <script src="./scripts/0-sidebar-collapseButton.js"></script>
     <script src="./scripts/1-copy-the-code.js"></script>
